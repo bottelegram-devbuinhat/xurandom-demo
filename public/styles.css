@@ -225,3 +225,7 @@ a:active{color:var(--accent-primary)}
 .wallet-chip:active{transform:scale(.95);box-shadow:0 0 0 4px rgba(245,158,11,.3)}
 @keyframes xu-pop{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
 .wallet-chip.pop{animation:xu-pop .45s var(--ease-out-expo)}
+/* Hiệu ứng chuột khi bấm: tia sáng + vòng lan + xu bay */
+.click-burst{position:fixed;z-index:9999;pointer-events:none;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle,#FDE68A,#F59E0B);transform:translate(-50%,-50%)}
+.click-ring{position:fixed;z-index:9998;pointer-events:none;border:2px solid rgba(16,185,129,.7);border-radius:50%;transform:translate(-50%,-50%);animation:ring-out .55s var(--ease-out-expo) forwards}
+@keyframes ring-out{from{width:8px;height:8px;opacity:1}to{width:72px;height:72px;opacity:0}}
