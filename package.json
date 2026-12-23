@@ -1,0 +1,1 @@
+{"description":"Prototype local demo: kiếm Xu qua nhiệm vụ mock và mở gói random mã thưởng demo. Không dùng provider thật, không chứa tài khoản game thật.","engines":{"node":">=22.5"},"name":"random-reward-prototype","private":true,"scripts":{"start":"node server.js","test":"node tests/run.js"},"type":"commonjs","version":"0.1.0"}

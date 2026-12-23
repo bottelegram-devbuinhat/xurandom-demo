@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XuRandom Demo — Kiếm Xu, mở gói random (prototype local)</title>
+<meta name="description" content="Prototype local demo: điểm danh, làm nhiệm vụ mock để kiếm Xu, mở gói random mã thưởng demo. Không phải dịch vụ thật.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="XuRandom Demo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8s-4 0-4-2.5S12 3 12 8ZM12 8s4 0 4-2.5S12 3 12 8Z"/></svg>
+      <span>XuRandom <strong>Demo</strong></span>
+    </a>
+    <nav class="main-nav" aria-label="Điều hướng chính">
+      <a href="#cach-hoat-dong">Cách hoạt động</a>
+      <a href="#goi-random">Gói random</a>
+      <a href="#nhiem-vu">Nhiệm vụ</a>
+      <a href="#minh-bach">Minh bạch</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <span class="wallet-chip mono-num" id="wallet-chip" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4 0 1.3-1.3 2.3-3 2.3-1.4 0-2.6-.6-3.2-1.7"/></svg>
+        <span id="wallet-amount">0</span><span class="xu-label">Xu demo</span>
+      </span>
+      <button class="btn btn-secondary" id="btn-open-auth" type="button">Đăng nhập</button>
+      <button class="btn btn-secondary" id="btn-logout" type="button" hidden>Đăng xuất</button>
+    </div>
+  </div>
+</header>
+
+<aside class="app-sidebar" aria-label="Thanh bên điều hướng demo">
+  <p class="eyebrow">XuRandom Demo</p>
+  <nav>
+    <a href="#goi-random">Gói random demo</a>
+    <a href="#nhiem-vu">Nhiệm vụ mock</a>
+    <a href="#chat">Chat cộng đồng demo</a>
+    <a href="#bxh">Bảng xếp hạng tuần</a>
+    <a href="#su-kien">Sự kiện demo</a>
+    <a href="#lich-su">Ví và lịch sử</a>
+    <a href="#tai-khoan">Hồ sơ và bảo mật</a>
+    <a href="#minh-bach">Minh bạch demo</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <p class="hint">Bản demo local riêng, không sao chép giao diện/nội dung trang mẫu. Không cờ bạc, không chợ tài khoản, không xử lý mật khẩu game.</p>
+</aside>
+<main id="top">
+  <section class="hero container">
+    <div class="hero-grid">
+      <div class="reveal">
+        <p class="eyebrow">Prototype local — dữ liệu demo</p>
+        <h1>Kiếm Xu bằng nhiệm vụ, mở gói random mã thưởng demo</h1>
+        <p class="hero-lead">Đây là bản mô phỏng chạy trên máy của bạn: điểm danh, làm nhiệm vụ mock (shortlink / quảng cáo / CAPTCHA giả lập) để nhận Xu, rồi dùng Xu mở gói random. Mọi mã nhận được đều là mã demo, không phải tài khoản game thật và không có giá trị tiền thật.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#goi-random">Xem gói random demo</a>
+          <a class="btn btn-secondary" href="#cach-hoat-dong">Cách hoạt động</a>
+        </div>
+        <ul class="hero-points">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Không nạp tiền thật, không provider thật</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Tồn kho và giá lấy trực tiếp từ dữ liệu demo local</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Lịch sử Xu ghi ledger, callback chống cộng trùng</li>
+        </ul>
+        <dl class="hero-stats" aria-label="Số liệu demo từ dữ liệu local">
+          <div><dd data-count id="stat-stock">—</dd><dt>Mã demo còn trong kho</dt></div>
+          <div><dd data-count id="stat-orders">—</dd><dt>Lượt mở gói demo</dt></div>
+          <div><dd data-count id="stat-ledger">—</dd><dt>Dòng ledger Xu demo</dt></div>
+        </dl>
+      </div>
+      <figure class="hero-figure reveal d1">
+        <img src="/illustration-demo.svg" width="640" height="400" alt="Minh họa demo tự tạo: hộp quà random, xu demo và thẻ nhiệm vụ mock" fetchpriority="low">
+        <figcaption>Hình minh họa demo tự tạo, không phải ảnh tài khoản hay vật phẩm game thật.</figcaption>
+      </figure>
+      <article class="card hero-card reveal d2" aria-label="Tóm tắt tài khoản demo">
+        <p class="eyebrow">Tài khoản demo</p>
+        <div id="account-summary">
+          <h3>Bạn chưa đăng nhập</h3>
+          <p>Đăng ký tài khoản demo để nhận Xu chào mừng, hoặc dùng sẵn <span class="mono-num">user_demo / demo-user-123</span>. Admin demo: <span class="mono-num">admin_demo / demo-admin-123</span>.</p>
+          <button class="btn btn-primary" id="btn-open-auth-2" type="button">Đăng nhập / Đăng ký demo</button>
+        </div>
+        <div id="account-actions" hidden>
+          <h3 id="account-name">—</h3>
+          <p>Số dư: <strong class="mono-num" id="account-balance">0</strong> Xu demo</p>
+          <button class="btn btn-primary" id="btn-checkin" type="button">Điểm danh hôm nay</button>
+          <p class="hint" id="checkin-hint"></p>
+          <p class="hint" id="streak-hint"></p>
+          <p class="hint" id="level-hint"></p>
+          <p class="hint">Mã giới thiệu demo của bạn: <span class="mono-num" id="referral-code">—</span></p>
+        </div>
+      </article>
+    </div>
+        <div class="ticker" aria-label="Hoạt động demo minh họa">
+      <span class="ticker-label">Demo</span>
+      <div class="ticker-viewport"><div class="ticker-track" id="ticker-track">
+        <span>Hoạt động minh họa trong bản demo: điểm danh nhận <strong>Xu demo</strong></span>
+        <span>Hoạt động minh họa: làm nhiệm vụ mock để tích <strong>Xu demo</strong></span>
+        <span>Hoạt động minh họa: mở gói random nhận <strong>mã DEMO</strong></span>
+        <span>Không phải người dùng thật, không phải giao dịch thật</span>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="section container" id="cach-hoat-dong">
+    <p class="eyebrow">Cách hoạt động</p>
+    <h2>Ba bước trong bản demo</h2>
+    <div class="bento-grid steps">
+      <article class="card col-4 reveal">
+        <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+        <h3>1. Tạo tài khoản demo</h3>
+        <p>Đăng ký local, mật khẩu được băm bằng scrypt, phiên đăng nhập dùng cookie HttpOnly. Nhận Xu demo chào mừng ghi vào ledger.</p>
+      </article>
+      <article class="card col-4 reveal d1">
+        <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <h3>2. Kiếm Xu</h3>
+        <p>Điểm danh 1 lần mỗi ngày hoặc làm nhiệm vụ mock. Server mô phỏng callback provider có chữ ký HMAC và chống cộng trùng.</p>
+      </article>
+      <article class="card col-4 reveal d2">
+        <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+        <h3>3. Mở gói random</h3>
+        <p>Hệ thống trừ Xu và rút ngẫu nhiên 1 mã demo còn trong kho trong cùng một transaction, nên một mã không bị bán trùng.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section container" id="goi-random">
+    <p class="eyebrow">Gói random demo</p>
+    <h2>Chọn gói theo giá Xu và tồn kho demo</h2>
+    <p class="section-lead">Giá và tồn kho bên dưới đọc trực tiếp từ cơ sở dữ liệu demo local tại thời điểm tải trang. Hết kho hoặc không đủ Xu sẽ được báo rõ, không trừ Xu.</p>
+    <div class="search-row">
+      <label for="pack-search">Tìm gói demo</label>
+      <input class="input" id="pack-search" type="search" autocomplete="off" placeholder="Nhập tên gói, ví dụ: cơ bản">
+    </div>
+    <div class="bento-grid" id="pack-grid" aria-live="polite">
+      <div class="card col-4 skeleton-card" aria-hidden="true"><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line short"></div><div class="skeleton skeleton-btn"></div></div>
+      <div class="card col-4 skeleton-card" aria-hidden="true"><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line short"></div><div class="skeleton skeleton-btn"></div></div>
+      <div class="card col-4 skeleton-card" aria-hidden="true"><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line short"></div><div class="skeleton skeleton-btn"></div></div>
+    </div>
+  </section>
+
+  <section class="section container" id="nhiem-vu">
+    <p class="eyebrow">Nhiệm vụ mock</p>
+    <h2>Kiếm thêm Xu demo</h2>
+    <p class="section-lead">Các nhiệm vụ dưới đây là mock: không mở link thật, không phát quảng cáo thật. Bấm tạo phiên, rồi bấm hoàn thành demo để xem luồng callback cộng Xu.</p>
+    <div class="bento-grid" id="task-grid" aria-live="polite">
+      <div class="card col-4 skeleton-card" aria-hidden="true"><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line short"></div><div class="skeleton skeleton-btn"></div></div>
+      <div class="card col-4 skeleton-card" aria-hidden="true"><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line short"></div><div class="skeleton skeleton-btn"></div></div>
+      <div class="card col-4 skeleton-card" aria-hidden="true"><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line short"></div><div class="skeleton skeleton-btn"></div></div>
+    </div>
+  </section>
+
+  <section class="section container" id="chat">
+    <p class="eyebrow">Chat cộng đồng demo</p>
+    <h2>Trò chuyện trong bản demo local</h2>
+    <p class="section-lead">Chat demo có lọc link/từ cấm, giới hạn 5 tin/phút, báo cáo và chặn người dùng. Không chia sẻ mật khẩu, mã reset hay thông tin tài khoản game trong chat.</p>
+    <article class="card">
+      <div id="chat-list" class="chat-list" aria-live="polite"><p>Đăng nhập để xem chat demo.</p></div>
+      <form id="chat-form" class="chat-form">
+        <label for="chat-input">Tin nhắn demo (tối đa 280 ký tự, không gửi link)</label>
+        <div class="chat-row">
+          <input class="input" id="chat-input" maxlength="280" autocomplete="off" placeholder="Ví dụ: Chào mọi người, mình đang thử bản demo">
+          <button class="btn btn-primary" type="submit">Gửi</button>
+          <button class="btn btn-secondary" id="btn-chat-refresh" type="button">Tải lại</button>
+        </div>
+      </form>
+    </article>
+  </section>
+
+  <section class="section container" id="bxh">
+    <p class="eyebrow">Bảng xếp hạng tuần (demo)</p>
+    <h2>Xu demo kiếm được trong 7 ngày</h2>
+    <p class="section-lead" id="leaderboard-note">Đang tải BXH từ ledger demo…</p>
+    <article class="card"><div class="table-wrap"><table>
+      <thead><tr><th>Hạng</th><th>Thành viên demo</th><th>Cấp demo</th><th class="num">Xu kiếm 7 ngày</th><th class="num">Gói đã mở</th></tr></thead>
+      <tbody id="leaderboard-body"><tr aria-hidden="true"><td colspan="5"><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line short"></div></td></tr></tbody>
+    </table></div></article>
+  </section>
+
+  <section class="section container" id="su-kien">
+    <p class="eyebrow">Sự kiện demo</p>
+    <h2>Lì xì demo cố định, không đặt cược</h2>
+    <article class="card">
+      <p id="event-note">Đang tải sự kiện demo…</p>
+      <p class="pack-price" id="event-reward">— Xu demo</p>
+      <button class="btn btn-primary" id="btn-event-claim" type="button">Nhận Xu sự kiện demo</button>
+      <p class="hint">Nhận cố định 1 lần mỗi kỳ demo. Không đặt cược, không quay thưởng, không hứa thưởng thật; Xu demo không đổi thành tiền.</p>
+    </article>
+  </section>
+
+  <section class="section container" id="minh-bach">
+    <p class="eyebrow">Minh bạch (demo)</p>
+    <h2>Tồn kho, giá và lịch sử demo</h2>
+    <p class="section-lead" id="transparency-note">Đang tải số liệu demo…</p>
+    <div class="bento-grid">
+      <article class="card col-6 reveal">
+        <h3>Tổng quan demo</h3>
+        <dl class="stat-list" id="transparency-stats"><div aria-hidden="true"><dt><div class="skeleton skeleton-line"></div></dt><dd><div class="skeleton skeleton-line short"></div></dd></div></dl>
+      </article>
+      <article class="card col-6 reveal d1">
+        <h3>Giao dịch mở gói gần đây (demo)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Người dùng</th><th>Gói</th><th class="num">Giá Xu</th><th>Trạng thái</th></tr></thead>
+            <tbody id="transparency-orders"></tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section container" id="lich-su">
+    <p class="eyebrow">Tài khoản của bạn</p>
+    <h2>Lịch sử Xu và mã demo đã mở</h2>
+    <div id="history-empty" class="card empty-state">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+      <p>Đăng nhập để xem ledger Xu và các mã thưởng demo bạn đã mở.</p>
+      <button class="btn btn-secondary" id="btn-open-auth-3" type="button">Đăng nhập demo</button>
+    </div>
+    <div class="bento-grid" id="history-grid" hidden>
+      <article class="card col-6">
+        <h3>Ledger Xu</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Lý do</th><th class="num">Thay đổi</th><th class="num">Số dư sau</th></tr></thead>
+          <tbody id="ledger-body"></tbody>
+        </table></div>
+      </article>
+      <article class="card col-6">
+        <h3>Mã demo đã mở</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Gói</th><th>Mã demo</th><th class="num">Giá Xu</th><th>Bàn giao</th></tr></thead>
+          <tbody id="orders-body"></tbody>
+        </table></div>
+      </article>
+    </div>
+  </section>
+
+  <div class="container pagination-row"><button class="btn btn-secondary" id="btn-history-more" type="button" hidden>Xem thêm lịch sử demo</button></div>
+
+  <section class="section container" id="tai-khoan" hidden>
+    <p class="eyebrow">Hồ sơ và bảo mật demo</p>
+    <h2>Tài khoản, thông báo và hỗ trợ</h2>
+    <div class="bento-grid">
+      <article class="card col-4">
+        <h3>Hồ sơ demo</h3>
+        <form id="profile-form">
+          <label for="profile-name">Tên hiển thị</label>
+          <input class="input" id="profile-name" autocomplete="name" maxlength="60" required>
+          <button class="btn btn-secondary btn-block" type="submit">Lưu hồ sơ</button>
+        </form>
+        <form id="email-form">
+          <label for="profile-email">Email (xác minh qua hộp thư mock)</label>
+          <input class="input" id="profile-email" type="email" autocomplete="email" placeholder="ban@example.com">
+          <button class="btn btn-secondary btn-block" type="submit">Gửi mã xác minh demo</button>
+        </form>
+        <form id="email-verify-form">
+          <label for="email-code">Mã xác minh 6 số</label>
+          <input class="input mono-num" id="email-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6">
+          <button class="btn btn-secondary btn-block" type="submit">Xác minh email demo</button>
+        </form>
+        <p class="hint" id="email-status"></p>
+      </article>
+      <article class="card col-4">
+        <h3>Bảo mật demo</h3>
+        <form id="change-password-form">
+          <label for="current-password">Mật khẩu hiện tại</label>
+          <input class="input" id="current-password" type="password" autocomplete="current-password" required>
+          <label for="new-password">Mật khẩu mới</label>
+          <input class="input" id="new-password" type="password" autocomplete="new-password" required minlength="8">
+          <label class="check-row"><input type="checkbox" id="revoke-others"> Đăng xuất các thiết bị khác</label>
+          <button class="btn btn-secondary btn-block" type="submit">Đổi mật khẩu</button>
+        </form>
+        <button class="btn btn-secondary btn-block" id="btn-sessions" type="button">Xem phiên đăng nhập</button>
+        <div id="sessions-list" class="hint"></div>
+        <p class="hint">Xác thực 2 lớp (2FA) và mã khôi phục: roadmap, chưa có trong prototype.</p>
+      </article>
+      <article class="card col-4">
+        <h3>Thông báo demo</h3>
+        <div id="notifications-list"><p>Chưa có thông báo.</p></div>
+        <button class="btn btn-secondary btn-block" id="btn-notifications-read" type="button">Đánh dấu đã đọc</button>
+      </article>
+      <article class="card col-6">
+        <h3>Hỗ trợ / khiếu nại demo</h3>
+        <form id="support-form">
+          <label for="support-kind">Loại phiếu</label>
+          <select class="input" id="support-kind">
+            <option value="support">Hỗ trợ</option>
+            <option value="appeal">Khiếu nại (tài khoản bị giữ, Xu, mã demo)</option>
+          </select>
+          <label for="support-subject">Tiêu đề</label>
+          <input class="input" id="support-subject" maxlength="120" required placeholder="Ví dụ: Tôi bị tạm giữ tài khoản demo">
+          <label for="support-message">Nội dung</label>
+          <textarea class="input textarea" id="support-message" maxlength="2000" required rows="4" placeholder="Mô tả vấn đề trong bản demo, không gửi mật khẩu hay mã reset vào đây."></textarea>
+          <button class="btn btn-primary btn-block" type="submit">Gửi phiếu demo</button>
+        </form>
+        <div id="tickets-list" class="hint"></div>
+      </article>
+      <article class="card col-6">
+        <h3>Hộp thư mock local</h3>
+        <p>Email demo (mã xác minh, mã đặt lại mật khẩu) chỉ nằm trong hộp thư mock trên máy này, không gửi email thật.</p>
+        <button class="btn btn-secondary btn-block" id="btn-outbox" type="button">Xem hộp thư mock demo</button>
+        <div id="outbox-list" class="hint"></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section container" id="admin" hidden>
+    <p class="eyebrow">Admin demo</p>
+    <h2>Quản trị prototype</h2>
+    <p class="section-lead">Chỉ tài khoản admin_demo thấy khu vực này. Bạn có thể sửa giá gói, thưởng nhiệm vụ, bật/tắt và nạp thêm mã demo vào kho.</p>
+    <div id="admin-content"></div>
+  </section>
+
+  <section class="section container" id="faq">
+    <p class="eyebrow">Câu hỏi thường gặp</p>
+    <h2>FAQ về bản demo</h2>
+    <div class="faq-list">
+      <details class="card"><summary>Xu và mã thưởng ở đây có giá trị thật không?</summary><p>Không. Đây là prototype chạy local để thử luồng sản phẩm. Xu là điểm demo, mã nhận được là mã placeholder dạng DEMO-…, không phải tài khoản game và không đổi được thành tiền.</p></details>
+      <details class="card"><summary>Nhiệm vụ shortlink / quảng cáo có gọi provider thật không?</summary><p>Không. Mặc định dùng adapter mock, không gọi mạng ra ngoài. Khi muốn nối provider thật cần viết adapter theo interface sẵn có và cung cấp key qua biến môi trường.</p></details>
+      <details class="card"><summary>Mở gói random có bị trùng mã không?</summary><p>Trong bản demo, việc trừ Xu, rút mã và ghi đơn nằm trong một transaction SQLite (BEGIN IMMEDIATE) và mỗi mã chỉ gắn với một đơn, nên hai lượt mở đồng thời không lấy trùng một mã.</p></details>
+      <details class="card"><summary>Callback cộng Xu chống gian lận thế nào?</summary><p>Callback phải có chữ ký HMAC-SHA256 đúng secret phía server. Mỗi sự kiện provider chỉ xử lý một lần nhờ khóa idempotency, gửi lại callback cũ sẽ không cộng Xu lần hai.</p></details>
+      <details class="card"><summary>Bản demo có tài xỉu, chợ tài khoản hay check acc không?</summary><p>Không. Prototype tuyệt đối không có cờ bạc/tài xỉu bằng Xu, không mua bán tài khoản, không check tài khoản bằng username/password, không xử lý credential game thật và không mua/nạp Xu thật.</p></details>
+      <details class="card"><summary>Dữ liệu demo lưu ở đâu?</summary><p>Trong file SQLite local tại thư mục data/ của prototype. Xóa file đó và chạy lại server sẽ tạo lại dữ liệu seed demo từ đầu.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>XuRandom Demo — prototype local phục vụ học tập và thử nghiệm luồng. Không phải dịch vụ thật, không bán tài khoản game, không thu tiền.</p>
+    <p class="mono-num">Mint sáng · Emerald · Xu amber · Provider: mock</p>
+  </div>
+</footer>
+
+<div class="modal-backdrop" id="auth-modal" hidden>
+  <div class="modal card" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+    <div class="modal-head">
+      <h3 id="auth-title">Đăng nhập demo</h3>
+      <button class="icon-btn" id="btn-close-auth" type="button" aria-label="Đóng">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab is-active" id="tab-login" type="button">Đăng nhập</button>
+      <button class="tab" id="tab-register" type="button">Đăng ký</button>
+    </div>
+    <form id="auth-form">
+      <label for="auth-username">Tên đăng nhập</label>
+      <input class="input" id="auth-username" name="username" autocomplete="username" required minlength="3" maxlength="32" placeholder="Ví dụ: user_demo">
+      <label for="auth-password">Mật khẩu demo</label>
+      <input class="input" id="auth-password" name="password" type="password" autocomplete="current-password" required minlength="8" placeholder="Tối thiểu 8 ký tự">
+      <div id="referral-field" hidden>
+        <label for="auth-referral">Mã giới thiệu demo (không bắt buộc)</label>
+        <input class="input mono-num" id="auth-referral" autocomplete="off" placeholder="Ví dụ: REF-USER-DEMO">
+      </div>
+      <p class="hint">Tài khoản seed: user_demo / demo-user-123 · admin_demo / demo-admin-123 · mod_demo / demo-mod-123. Chỉ dùng local.</p>
+      <p class="form-error" id="auth-error" role="alert"></p>
+      <button class="btn btn-primary btn-block" id="btn-auth-submit" type="submit">Đăng nhập</button>
+    </form>
+    <button class="link-btn" id="btn-forgot" type="button">Quên mật khẩu demo?</button>
+    <form id="forgot-form" hidden>
+      <label for="forgot-identifier">Tên đăng nhập hoặc email đã xác minh</label>
+      <input class="input" id="forgot-identifier" autocomplete="username" required>
+      <p class="hint">Phản hồi luôn chung chung để không lộ tài khoản có tồn tại hay không. Mã đặt lại gửi vào hộp thư mock local, hết hạn 15 phút, dùng 1 lần.</p>
+      <button class="btn btn-secondary btn-block" type="submit">Gửi hướng dẫn đặt lại (mock)</button>
+    </form>
+    <form id="reset-form" hidden>
+      <label for="reset-token">Mã đặt lại trong hộp thư mock</label>
+      <input class="input mono-num" id="reset-token" autocomplete="one-time-code" required>
+      <label for="reset-password">Mật khẩu mới</label>
+      <input class="input" id="reset-password" type="password" autocomplete="new-password" required minlength="8">
+      <p class="hint">Sau khi đặt lại, mọi phiên đăng nhập cũ bị thu hồi và bạn phải đăng nhập lại.</p>
+      <button class="btn btn-primary btn-block" type="submit">Đặt lại mật khẩu demo</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="result-modal" hidden>
+  <div class="modal card" role="dialog" aria-modal="true" aria-labelledby="result-title">
+    <div class="modal-head">
+      <h3 id="result-title">Kết quả mở gói demo</h3>
+      <button class="icon-btn" id="btn-close-result" type="button" aria-label="Đóng">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="result-body"></div>
+    <button class="btn btn-primary btn-block" id="btn-result-ok" type="button">Đã hiểu, đây là mã demo</button>
+  </div>
+</div>
+
+<div class="toast-region" id="toast-region" aria-live="polite"></div>
+<script src="/app.js" defer></script>
+</body>
+</html>
