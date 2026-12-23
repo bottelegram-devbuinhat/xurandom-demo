@@ -499,7 +499,8 @@ document.addEventListener('click',async ev=>{
 c('ticker-track').innerHTML+=c('ticker-track').innerHTML;
 document.addEventListener('pointerdown',ev=>{
   const ring=document.createElement('span');ring.className='click-ring';ring.style.left=ev.clientX+'px';ring.style.top=ev.clientY+'px';document.body.appendChild(ring);setTimeout(()=>ring.remove(),600);
-  for(let i=0;i<10;i++){const d=document.createElement('span');d.className='click-burst';d.style.left=ev.clientX+'px';d.style.top=ev.clientY+'px';document.body.appendChild(d);const a=Math.random()*Math.PI*2,v=34+Math.random()*46;d.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(${Math.cos(a)*v-5}px,${Math.sin(a)*v-14}px) scale(.2)`,opacity:0}],{duration:520+Math.random()*240,easing:'cubic-bezier(.16,1,.3,1)'}).onfinish=()=>d.remove();}
+  const cols=['#F59E0B','#10B981','#F43F5E','#FDE68A','#34D399'];
+  for(let i=0;i<26;i++){const d=document.createElement('span');d.className='click-burst';d.style.left=ev.clientX+'px';d.style.top=ev.clientY+'px';d.style.background=cols[i%cols.length];const sz=4+Math.random()*7;d.style.width=sz+'px';d.style.height=sz+'px';document.body.appendChild(d);const a=(i/26)*Math.PI*2+Math.random()*.3,v=60+Math.random()*90;d.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1,offset:0},{transform:`translate(${Math.cos(a)*v*.7-5}px,${Math.sin(a)*v*.7-30}px) scale(1)`,opacity:1,offset:.55},{transform:`translate(${Math.cos(a)*v-5}px,${Math.sin(a)*v+46}px) scale(.15)`,opacity:0,offset:1}],{duration:1500+Math.random()*700,easing:'cubic-bezier(.16,1,.3,1)'}).onfinish=()=>d.remove();}
   const t=ev.target.closest('.btn,.tab');if(!t)return;const r=t.getBoundingClientRect();t.style.setProperty('--rx',((ev.clientX-r.left)/r.width*100)+'%');t.style.setProperty('--ry',((ev.clientY-r.top)/r.height*100)+'%');});
 m().catch(err=>d(err.message,'error'));
 /* Bảng chú thích biến (QT-48):
